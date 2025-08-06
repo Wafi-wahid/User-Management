@@ -3,191 +3,114 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" type="text/css" href="style.css" />
-    <title>User Management</title>
+    <title>User Management - AJAX</title>
+    <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <!--search bar-->
-    <div class="search-bar">
-      <input
-        type="text"
-        id="searchInput"
-        placeholder="Search users by name or email..."
-        onkeyup="filterUsers()"
-      />
-    </div>
+  <body class="light">
+    <div class="dashboard">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <h2>Smart</h2>
+        <nav>
+          <ul>
+            <li class="active">Dashboard</li>
+            <li>Lessons</li>
+            <li>Schedule</li>
+            <li>Materials</li>
+            <li>Forum</li>
+            <li>Assessments</li>
+            <li>Settings</li>
+          </ul>
+        </nav>
+        <button class="logout">Log Out</button>
+      </aside>
 
-    <!--showing the data from the api-->
-    <div id="container">
-      <h1 class="title">User Directory</h1>
-      <div id="userData" class="card-container">
-        <div class="user-card" id="user-1">
-          <img src="https://reqres.in/img/faces/1-image.jpg" alt="Avatar" />
-          <h3>George Bluth</h3>
-          <p>george.bluth@reqres.in</p>
-          <div class="card-actions">
-            <button
-              class="edit-btn"
-              onclick="openEditModal(1, 'George', 'george.bluth@reqres.in')"
-            >
-              Edit
-            </button>
-            <button class="delete-btn" onclick="deleteUser(1)">Delete</button>
-          </div>
-        </div>
-
-        <div class="user-card" id="user-2">
-          <img src="https://reqres.in/img/faces/2-image.jpg" alt="Avatar" />
-          <h3>Janet Weaver</h3>
-          <p>janet.weaver@reqres.in</p>
-          <div class="card-actions">
-            <button
-              class="edit-btn"
-              onclick="openEditModal(2, 'Janet', 'janet.weaver@reqres.in')"
-            >
-              Edit
-            </button>
-            <button class="delete-btn" onclick="deleteUser(2)">Delete</button>
-          </div>
-        </div>
-
-        <div class="user-card" id="user-3">
-          <img src="https://reqres.in/img/faces/3-image.jpg" alt="Avatar" />
-          <h3>Emma Wong</h3>
-          <p>emma.wong@reqres.in</p>
-          <div class="card-actions">
-            <button
-              class="edit-btn"
-              onclick="openEditModal(3, 'Emma', 'emma.wong@reqres.in')"
-            >
-              Edit
-            </button>
-            <button class="delete-btn" onclick="deleteUser(3)">Delete</button>
-          </div>
-        </div>
-
-        <div class="user-card" id="user-4">
-          <img src="https://reqres.in/img/faces/4-image.jpg" alt="Avatar" />
-          <h3>Eve Holt</h3>
-          <p>eve.holt@reqres.in</p>
-          <div class="card-actions">
-            <button
-              class="edit-btn"
-              onclick="openEditModal(4, 'Eve', 'eve.holt@reqres.in')"
-            >
-              Edit
-            </button>
-            <button class="delete-btn" onclick="deleteUser(4)">Delete</button>
-          </div>
-        </div>
-
-        <div class="user-card" id="user-5">
-          <img src="https://reqres.in/img/faces/5-image.jpg" alt="Avatar" />
-          <h3>Charles Morris</h3>
-          <p>charles.morris@reqres.in</p>
-          <div class="card-actions">
-            <button
-              class="edit-btn"
-              onclick="openEditModal(5, 'Charles', 'charles.morris@reqres.in')"
-            >
-              Edit
-            </button>
-            <button class="delete-btn" onclick="deleteUser(5)">Delete</button>
-          </div>
-        </div>
-
-        <div class="user-card" id="user-6">
-          <img src="https://reqres.in/img/faces/6-image.jpg" alt="Avatar" />
-          <h3>Tracey Ramos</h3>
-          <p>tracey.ramos@reqres.in</p>
-          <div class="card-actions">
-            <button
-              class="edit-btn"
-              onclick="openEditModal(6, 'Tracey', 'tracey.ramos@reqres.in')"
-            >
-              Edit
-            </button>
-            <button class="delete-btn" onclick="deleteUser(6)">Delete</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!--adding user-->
-    <form id="user-form" style="display: none">
-      <div class="form-content">
-        <span class="close-add" onclick="closeAddUser()">×</span>
-        <h3>Add New User</h3>
-        <input
-          type="text"
-          id="user-avatar"
-          placeholder="Enter your avatar"
-          required=""
-        />
-        <input
-          type="text"
-          id="user-name"
-          placeholder="Enter your name"
-          required=""
-        />
-        <input
-          type="text"
-          id="user-email"
-          placeholder="Enter your email"
-          required=""
-        />
-        <button type="submit">Submit</button>
-      </div>
-    </form>
-
-    <!-- Edit user modal -->
-    <div id="editModal" class="modal" style="display: none">
-      <div class="modal-content">
-        <span id="closeModal" class="close">×</span>
-        <h3>✏️Edit User</h3>
-        <form id="edit-form">
-          <input type="hidden" id="edit-id" />
+      <!-- Main Area -->
+      <div class="main">
+        <!-- Top Bar -->
+        <header class="topbar">
           <input
             type="text"
-            id="edit-name"
-            placeholder="Enter name"
-            required=""
+            id="searchInput"
+            placeholder="🔍 Search users..."
           />
-          <input
-            type="text"
-            id="edit-email"
-            placeholder="Enter email"
-            required=""
-          />
-          <button type="submit">Update</button>
-        </form>
+
+          <div class="actions">
+            <button id="toggleTheme">🌗</button>
+            <span class="profile">Grace 👩🏻‍💻</span>
+          </div>
+        </header>
+
+        <!-- Stats Area with Calendar -->
+        <section class="stats">
+          <!-- Info Cards Section -->
+          <div class="info-cards">
+            <div class="card">
+              <h3>👨‍🏫 Mentors Linked</h3>
+              <p><span class="badge">6 Active</span></p>
+            </div>
+            <div class="card">
+              <h3>📊 Programming Score</h3>
+              <p><span class="highlight">95.4%</span> this semester</p>
+            </div>
+            <div class="card">
+              <h3>📅 Upcoming Events</h3>
+              <p><span class="badge">2 Scheduled</span></p>
+            </div>
+            <div class="card">
+              <h3>📚 Total Courses</h3>
+              <p><span class="badge">8 Enrolled</span></p>
+            </div>
+            <div class="card">
+              <h3>🚀 Goal Progress</h3>
+              <p><span class="highlight">80%</span> Complete</p>
+            </div>
+          </div>
+
+          <!-- Calendar Section -->
+          <div class="card calendar-container">
+            <div class="calendar-header">
+              <button onclick="prevMonth()">&#8249;</button>
+              <span id="monthYear"></span>
+              <button onclick="nextMonth()">&#8250;</button>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+          </div>
+        </section>
+
+        <!-- Users + CRUD -->
+        <section class="user-management">
+          <div class="user-header">
+            <h2>Users</h2>
+            <button id="addUserBtn">➕ Add User</button>
+          </div>
+          <div id="userList"></div>
+          <div class="pagination">
+            <button id="prevPage">⬅️ Previous</button>
+            <span id="currentPageInfo">Page 1</span>
+            <button id="nextPage">➡️ Next</button>
+          </div>
+        </section>
       </div>
     </div>
 
-    <!-- Notification Modal -->
-    <div id="notificationModal" class="modal" style="display: none">
-      <div class="modal-content">
-        <span id="closeNotification" class="close">×</span>
-        <h3 id="notificationTitle">Notification</h3>
-        <p id="notificationMessage"></p>
-        <button id="notificationOkBtn" class="ok-btn">OK</button>
-      </div>
+    <!-- Modal -->
+    <div id="userModal" class="modal hidden">
+      <form id="userForm">
+        <h2 id="modalTitle">Add User</h2>
+        <input type="text" id="name" placeholder="Name" required />
+        <input type="text" id="job" placeholder="Job" required />
+        <input type="hidden" id="userId" />
+        <div class="modal-actions">
+          <button type="submit">Save</button>
+          <button type="button" id="cancelBtn">Cancel</button>
+        </div>
+      </form>
     </div>
 
-    <!-- Pagination Buttons -->
-    <div class="pagination">
-      <button id="prevBtn" disabled="">Previous</button>
-      <button id="addBtn" onclick="addUser()">✚ add</button>
-      <span id="pageInfo">Page 1 of 2</span>
-      <button id="nextBtn">Next</button>
-    </div>
-
-    <!--spinner-->
-    <div id="loadingSpinner" class="spinner-overlay" style="display: none">
-      <div class="spinner"></div>
-    </div>
+    <!-- 🔔 Toast Container -->
+    <div id="toast" class="toast">Action Successful!</div>
 
     <script src="script.js"></script>
-    <p></p>
   </body>
 </html>
